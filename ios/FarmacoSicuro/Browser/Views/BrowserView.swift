@@ -1,7 +1,7 @@
 import SwiftUI
 import WebKit
 
-/// A browser with FarmacoSicuro built in: a concept of how it would work on every page, in any app.
+/// A browser with FarmaCure built in: a concept of how it would work on every page, in any app.
 /// Nothing shows while the person browses, until a seller isn't on the Ministry of Health's list.
 struct BrowserView: View {
     @Environment(\.dismiss) private var dismiss

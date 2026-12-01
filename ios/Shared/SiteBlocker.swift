@@ -8,12 +8,12 @@ import os
 nonisolated enum SiteBlocker {
     private static let log = Logger(subsystem: "com.lorenzomatrullo.FarmacoSicuro", category: "SiteBlocker")
 
-    /// Its own store, so FarmacoSicuro never touches restrictions set anywhere else.
+    /// Its own store, so FarmaCure never touches restrictions set anywhere else.
     private static var store: ManagedSettingsStore {
         ManagedSettingsStore(named: ManagedSettingsStore.Name("illegalSites"))
     }
 
-    /// Whether the person let FarmacoSicuro use Screen Time.
+    /// Whether the person let FarmaCure use Screen Time.
     static var isAllowed: Bool {
         AuthorizationCenter.shared.authorizationStatus == .approved
     }

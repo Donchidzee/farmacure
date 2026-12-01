@@ -55,7 +55,7 @@ export function journeyFacts(content, stage) {
 
 let treatmentsFile;
 export async function treatmentLines(english, illness) {
-  if (!english) return ['Per contare le cure autorizzate, FarmacoSicuro ha bisogno del nome medico della malattia: chiedilo al tuo medico.'];
+  if (!english) return ['Per contare le cure autorizzate, FarmaCure ha bisogno del nome medico della malattia: chiedilo al tuo medico.'];
   treatmentsFile ??= loadJSON('trattamenti');
   const file = await treatmentsFile;
   const key = ` ${english.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;

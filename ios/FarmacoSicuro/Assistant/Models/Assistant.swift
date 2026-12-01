@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// The assistant, Claudia's «Chiedi a Tappa» in FarmacoSicuro. Safety first: the guards answer before anything else
+/// The assistant, Claudia's «Chiedi a Tappa» in FarmaCure. Safety first: the guards answer before anything else
 /// (an emergency gets 112; doses, diagnoses, eligibility and buying online get the doctor, the pharmacist or AIFA).
 /// Then nearby pharmacies, the open trials in the public registry, or the knowledge base, always with its source.
 /// The on-device model only rephrases a note, and its text is checked before it's shown.

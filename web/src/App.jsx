@@ -34,7 +34,7 @@ const locate = () =>
     );
   });
 
-/** FarmacoSicuro on an iPhone 18 Pro. Everything else is set inside the app, as on the iPhone. */
+/** FarmaCure on an iPhone 18 Pro. Everything else is set inside the app, as on the iPhone. */
 /** A computer-sized window: the website. Follows the window as it's resized. */
 function useIsComputer() {
   const query = '(min-width: 1024px)';
@@ -52,7 +52,8 @@ export default function App() {
   const isComputer = useIsComputer();
   const [stage, setStage] = useState(2);
   const [profile, setProfileState] = useState(() => stored('farmacosicuro.profile', emptyProfile));
-  const [isWelcomeShown, setWelcomeShownState] = useState(() => !stored('farmacosicuro.welcomeSeen', false));
+  // «?embed»: shown inside the story's ending, so no welcome sheet over it.
+  const [isWelcomeShown, setWelcomeShownState] = useState(() => !stored('farmacosicuro.welcomeSeen', false) && !new URLSearchParams(window.location.search).has('embed'));
   /** The protection's Live Activity in the Dynamic Island, set by the app. */
   const [activity, setActivity] = useState(null);
 

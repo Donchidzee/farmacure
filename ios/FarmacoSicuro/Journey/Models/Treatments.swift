@@ -45,7 +45,7 @@ nonisolated enum Treatments {
     /// The lines of the Authorised Treatments section.
     static func lines(english: String?, illness: String) -> [String] {
         guard let english, !english.isEmpty else {
-            return ["To count the authorised treatments, FarmacoSicuro needs the illness's medical name: ask your doctor for it."]
+            return ["To count the authorised treatments, FarmaCure needs the illness's medical name: ask your doctor for it."]
         }
         let found = count(english)
         guard found.europe > 0 else {

@@ -11,13 +11,13 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "FarmacoSicuro", "target-membership": [ "FarmacoSicuro" ] },
+    { "kind": "folder", "path": "FarmaCure", "target-membership": [ "FarmaCure" ] },
     { "kind": "folder", "path": "ScreenReader", "target-membership": [ "ScreenReader" ] },
     { "kind": "folder", "path": "LiveActivity", "target-membership": [ "LiveActivity" ] },
     { "kind": "folder", "path": "SiteFilter", "target-membership": [ "SiteFilter" ] },
     { "kind": "folder", "path": "SiteRules", "target-membership": [ "SiteRules" ] },
-    { "kind": "folder", "path": "Rules", "target-membership": [ "FarmacoSicuro", "ScreenReader" ] },
-    { "kind": "folder", "path": "Shared", "target-membership": [ "FarmacoSicuro", "LiveActivity", "ScreenReader", "SiteFilter", "SiteRules" ] },
+    { "kind": "folder", "path": "Rules", "target-membership": [ "FarmaCure", "ScreenReader" ] },
+    { "kind": "folder", "path": "Shared", "target-membership": [ "FarmaCure", "LiveActivity", "ScreenReader", "SiteFilter", "SiteRules" ] },
     {
       "kind": "group",
       "name": "Products",
@@ -32,7 +32,7 @@
   ],
   "targets": [
     {
-      "name": "FarmacoSicuro",
+      "name": "FarmaCure",
       "id": "FC9E4AA4DD34D4E710C31C5F",
       "product": "Products/FarmacoSicuro.app",
       "product-type": "application",
@@ -60,7 +60,7 @@
         "CURRENT_PROJECT_VERSION": "1",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_KEY_CFBundleDisplayName": "FarmacoSicuro",
+        "INFOPLIST_KEY_CFBundleDisplayName": "FarmaCure",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.medical",
         "INFOPLIST_KEY_NSLocationWhenInUseUsageDescription": "Finds the pharmacies near you. Your location stays on your iPhone.",
         "INFOPLIST_KEY_NSSupportsLiveActivities": "YES",
@@ -100,7 +100,7 @@
         "CURRENT_PROJECT_VERSION": "1",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "Configuration/ScreenReader-Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "FarmacoSicuro",
+        "INFOPLIST_KEY_CFBundleDisplayName": "FarmaCure",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
           "@executable_path/Frameworks",
@@ -134,7 +134,7 @@
         "CURRENT_PROJECT_VERSION": "1",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "Configuration/SiteFilter-Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "FarmacoSicuro",
+        "INFOPLIST_KEY_CFBundleDisplayName": "FarmaCure",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
           "@executable_path/Frameworks",
@@ -168,7 +168,7 @@
         "CURRENT_PROJECT_VERSION": "1",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "Configuration/SiteRules-Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "FarmacoSicuro",
+        "INFOPLIST_KEY_CFBundleDisplayName": "FarmaCure",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
           "@executable_path/Frameworks",
@@ -202,7 +202,7 @@
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "Configuration/LiveActivity-Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "FarmacoSicuro",
+        "INFOPLIST_KEY_CFBundleDisplayName": "FarmaCure",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
           "@executable_path/Frameworks",

@@ -2,7 +2,7 @@ import Foundation
 import NetworkExtension
 import Synchronization
 
-/// Sees every page any browser or app loads. A site FarmacoSicuro already found illegal is blocked at once; a page
+/// Sees every page any browser or app loads. A site FarmaCure already found illegal is blocked at once; a page
 /// from a site that isn't on the Ministry's list is read as it arrives, and blocked before it shows if it sells
 /// prescription drugs. Listed pharmacies and all other traffic pass untouched.
 final class FilterDataProvider: NEFilterDataProvider {

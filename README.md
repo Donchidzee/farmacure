@@ -1,4 +1,4 @@
-# FarmacoSicuro
+# FarmaCure
 
 **Follows the medicine you're waiting for, finds where your illness is studied, and warns you before you buy medicine from an illegal seller.**
 An iPhone app and a website for patients and families in Italy, built on official open data. Nothing about you leaves your device.
@@ -14,7 +14,7 @@ Beautiful Hack 2026 · Hackathon 1 «Cure più veloci e sicure» · MAXXI, Rome,
 |---|---|
 | Nima Khodarahmi | web app and website, calm visual design (Metal and WebGL), real EMA/AIFA journey data |
 | Claudia Napolitano | Tappa: the treatment's journey, the assistant, the clinical trial map, pharmacies (iOS and Android) |
-| Lorenzo Matrullo | FarmacoSicuro iPhone app: screen reading, live blocking, Dynamic Island, AIFA reports |
+| Lorenzo Matrullo | FarmaCure iPhone app: screen reading, live blocking, Dynamic Island, AIFA reports |
 | Daniyar | integration of the app and the web walkthrough |
 | Rodrigo | visual design |
 

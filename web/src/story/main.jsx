@@ -1,11 +1,11 @@
 import {
   CalendarBlank, Camera, ChatCircle, Clock, CloudSun, Compass, EnvelopeSimple, Gear, Heart, House, Image, MagnifyingGlass,
-  CheckCircle, Funnel, Hourglass, LockSimple, MapTrifold, Microphone, MusicNote, NotePencil, PaperPlaneTilt, Phone, PlusSquare, Rectangle, User, DeviceMobile,
+  CheckCircle, Funnel, Hourglass, LockSimple, MapTrifold, MusicNote, NotePencil, PaperPlaneTilt, Phone, PlusSquare, Rectangle, User,
 } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AssistantView } from '../app/Assistant.jsx';
-import { BlockedPage, SafariBar, pageFor, verdictFor } from '../app/Browser.jsx';
+import { BlockedPage, IllegalAlert, SafariBar, pageFor, verdictFor } from '../app/Browser.jsx';
 import { Dock, TabBar } from '../app/Dock.jsx';
 import { ProtectionView } from '../app/Protection.jsx';
 import { useHeight } from '../app/state.js';
@@ -15,24 +15,23 @@ import { answer, message } from '../logic/assistant.js';
 import { loadJSON, site } from '../logic/content.js';
 import { journeyFacts } from '../logic/journey.js';
 import { searchTrials } from '../logic/trials.js';
-import { HalfShield, Orb } from '../app/ui.jsx';
+import { HalfShield, Mascot, Orb } from '../app/ui.jsx';
 import { Device, deviceSize } from '../sim/Device.jsx';
 
 // The real scene of the story, on our iPhone: the player sends each step's state here, and the phone shows what the
-// person sees, in FarmacoSicuro's style. First the app itself, with real answers and real registries; then Lorenzo's
+// person sees, in FarmaCure's style. First the app itself, with real answers and real registries; then Lorenzo's
 // protection, on the made-up sites. The medicine is sample data, and every site, account and report is made up.
 
 const profile = { illness: 'sclerosi multipla', english: 'multiple sclerosis', region: 'Campania', distance: 'within300km' };
 const questions = {
   wait: 'Perché ci vuole così tanto?',
   trials: "C'è una cura per la sclerosi multipla? Vivo in Campania.",
-  buy: 'Posso comprarla online?',
 };
 
 /** What the first act needs, loaded once when the story opens: the content, the answers and the trial map's search. */
 async function loadAct(set) {
   const content = await loadJSON('contenuti');
-  set((data) => ({ ...data, content, wait: answer(questions.wait, content), buy: answer(questions.buy, content) }));
+  set((data) => ({ ...data, content, wait: answer(questions.wait, content) }));
   Promise.resolve(answer(questions.trials, content)).then((reply) => set((data) => ({ ...data, registry: reply })));
   searchTrials(profile.english, true, content.mappa.paroleGeneriche).then((result) => set((data) => ({ ...data, trials: result })));
 }
@@ -42,13 +41,13 @@ const asked = Object.fromEntries(Object.entries(questions).map(([key, text]) => 
 /** The app as Maria uses it: the assistant above her medicine's card, then the trial map. */
 function StoryApp({ step, data }) {
   const [dockRef, dockHeight] = useHeight();
-  const tab = step === 'map' ? 'trials' : 'treatment';
+  const tab = step === 'map' || step === 'pharmacies' ? 'trials' : 'treatment';
   const conversation = {
     treatment: [],
     chatWait: [asked.wait, data.wait],
     chatTrials: [asked.wait, data.wait, asked.trials, data.registry],
     map: [asked.wait, data.wait, asked.trials, data.registry],
-    chatBuy: [asked.wait, data.wait, asked.trials, data.registry, asked.buy, data.buy],
+    pharmacies: [asked.wait, data.wait, asked.trials, data.registry],
   }[step];
   const messages = conversation.filter(Boolean);
   const assistant = { messages, thinking: messages.length < conversation.length, ask() {}, answerWithLocation() {}, startOver() {} };
@@ -69,7 +68,7 @@ function StoryApp({ step, data }) {
         <AssistantView assistant={assistant} profile={profile} facts={journeyFacts(data.content, 2)} stage={2} onContact={() => {}} isSelected={tab === 'treatment'} showMap={() => {}} showProtection={() => {}} />
       </div>
       <div className={`tab ${tab === 'trials' ? '' : 'hidden'}`}>
-        <TrialsView trials={trials} profile={profile} isSelected={tab === 'trials'} content={data.content} onContact={() => {}} />
+        <TrialsView trials={trials} profile={profile} isSelected={tab === 'trials'} content={data.content} onContact={() => {}} initialKind={step === 'pharmacies' ? 'pharmacies' : 'trials'} />
       </div>
       <Dock dockRef={dockRef} tab={tab} onSelect={() => {}} facts={journeyFacts(data.content, 2)} stage={2} onDetails={() => {}} />
     </div>
@@ -89,13 +88,8 @@ function activityFor(state) {
   if (!state?.screen) return { status: 'watching' };
   if (state.listed === 'checking') return { status: 'checking' };
   if (state.listed === true) return { status: 'authorised' };
-  if (state.listed === false) {
-    const verdict = verdictFor(pageFor(pages[state.screen]));
-    const isWarning = state.outcome.includes('warned') && !state.outcome.includes('reported');
-    return isWarning
-      ? { status: 'illegal', expanded: true, title: verdict.title, seller: state.seller, detail: verdict.explanation }
-      : { status: 'illegal' };
-  }
+  // The warning itself is the full-screen alert: the island stays compact beside it.
+  if (state.listed === false) return { status: 'illegal' };
   return { status: 'watching' };
 }
 
@@ -206,9 +200,9 @@ function Safari({ screen, blocked, delay = 0 }) {
   );
 }
 
-/** The Home Screen, with the apps Maria moves between: FarmacoSicuro, the browser in the dock, and the feed. */
+/** The Home Screen, with the apps Maria moves between: FarmaCure, the browser in the dock, and the feed. */
 const homeApps = [
-  { id: 'farmaco', name: 'FarmacoSicuro', icon: <HalfShield size={34} />, colors: ['#3aa0ff', '#0066ff'] },
+  { id: 'farmaco', name: 'FarmaCure', icon: <Mascot size={64} tile still />, colors: ['#ffffff', '#d5e9ee'] },
   { id: 'feed', name: 'Feed', icon: <Heart size={34} weight="fill" />, colors: ['#ff8a5c', '#e1306c'] },
   { id: 'messages', name: 'Messaggi', icon: <ChatCircle size={34} weight="fill" />, colors: ['#5de26a', '#25b83a'] },
   { id: 'calendar', name: 'Calendario', icon: <CalendarBlank size={34} weight="fill" />, colors: ['#ffffff', '#f2f2f7'], ink: '#ff383c' },
@@ -296,7 +290,7 @@ function Onboarding({ step }) {
     </div>
   );
   const lines = [
-    bot('Ciao! Sono l’assistente di FarmacoSicuro.', 'hello'),
+    bot('Ciao! Sono l’assistente di FarmaCure.', 'hello'),
     bot('Ti chiedo solo una cosa: quale cura stai aspettando? Scrivi il principio attivo che ti ha indicato il medico.', 'question'),
   ];
   if (index >= 1) {
@@ -342,7 +336,7 @@ function Onboarding({ step }) {
       </div>
       <div className="onboarding-bottom">
         {index === 0 && (
-          <div className="composer" style={{ margin: 0 }}>
+          <div className="glass composer" style={{ margin: 0 }}>
             <div className="onboarding-typed">
               {written.slice(0, typed) || <span style={{ color: 'var(--label3)' }}>Per esempio: il principio attivo</span>}
               {typed > 0 && <span className="caret" />}
@@ -356,16 +350,15 @@ function Onboarding({ step }) {
 }
 
 /**
- * The permissions, asked at the start, one at a time, as the protection turns on: Screen Time, the content filter,
- * screen sharing and the Live Activity. The system's own prompts, with what each is for. Location isn't among them:
+ * The permissions, asked at the start, one at a time, as the protection turns on: Screen Time, the content filter
+ * and the Live Activity. The system's own prompts, with what each is for. Location isn't among them:
  * it's asked only when Maria looks for a pharmacy.
  */
-const permissionSteps = ['permIntro', 'permScreenTime', 'permFilter', 'permBroadcast', 'permDone'];
+const permissionSteps = ['permIntro', 'permScreenTime', 'permFilter', 'permDone'];
 const permissions = [
   { id: 'screenTime', icon: <Hourglass size={22} weight="fill" />, title: 'Tempo di utilizzo', detail: 'Blocca i siti illegali, in ogni browser', grantedAt: 2 },
   { id: 'filter', icon: <Funnel size={22} weight="fill" />, title: 'Filtro contenuti', detail: 'Controlla le pagine mentre si aprono', grantedAt: 3 },
-  { id: 'sharing', icon: <DeviceMobile size={22} weight="fill" />, title: 'Trasmissione schermo', detail: 'Legge negozi e annunci in ogni app', grantedAt: 4 },
-  { id: 'live', icon: <Rectangle size={22} weight="fill" />, title: 'Attività Live', detail: 'Uno scudo discreto nella Dynamic Island', grantedAt: 4 },
+  { id: 'live', icon: <Rectangle size={22} weight="fill" />, title: 'Attività Live', detail: 'Uno scudo discreto nella Dynamic Island', grantedAt: 3 },
 ];
 
 /** The system's alert, as iOS draws it, with the button Maria taps pressed after a beat. */
@@ -389,33 +382,6 @@ function SystemAlert({ title, message, buttons, tapped, vertical }) {
   );
 }
 
-/** iOS's screen broadcast panel: FarmacoSicuro picked, Start Broadcast, then the countdown. */
-function BroadcastSheet() {
-  const [count, setCount] = useState(null);
-  useEffect(() => {
-    const timers = [setTimeout(() => setCount(3), 2200), setTimeout(() => setCount(2), 2900), setTimeout(() => setCount(1), 3600)];
-    return () => timers.forEach(clearTimeout);
-  }, []);
-  return (
-    <div className="system-backdrop">
-      <div className="broadcast-sheet">
-        <b className="broadcast-title">Trasmissione schermo</b>
-        <div className="broadcast-row">
-          <span style={{ width: 30, height: 30, borderRadius: 8, display: 'grid', placeItems: 'center', color: '#fff', background: 'linear-gradient(160deg, #3aa0ff, #0066ff)' }}>
-            <HalfShield size={18} />
-          </span>
-          <span style={{ flex: 1 }}>FarmacoSicuro</span>
-          <CheckCircle size={22} weight="fill" style={{ color: 'var(--blue)' }} />
-        </div>
-        <div className="broadcast-row secondary">
-          <Microphone size={22} weight="fill" /> <span style={{ flex: 1 }}>Microfono disattivato</span>
-        </div>
-        <span className={`broadcast-start ${count ? 'counting' : ''}`}>{count ?? 'Avvia trasmissione'}</span>
-      </div>
-    </div>
-  );
-}
-
 function Permissions({ step }) {
   const index = permissionSteps.indexOf(step);
   const done = index === permissionSteps.length - 1;
@@ -427,7 +393,7 @@ function Permissions({ step }) {
         </span>
         <div className="title1">{done ? 'Protezione attiva' : 'Attiva la protezione'}</div>
         <div className="secondary" style={{ textAlign: 'center' }}>
-          {done ? 'FarmacoSicuro controlla negozi e annunci in ogni app, e ti avvisa solo per un venditore illegale.' : 'FarmacoSicuro ha bisogno di quattro permessi. Tutto resta su questo iPhone.'}
+          {done ? 'FarmaCure controlla negozi e annunci in ogni app, e ti avvisa solo per un venditore illegale.' : 'FarmaCure ha bisogno di tre permessi. Tutto resta su questo iPhone.'}
         </div>
       </div>
       <div className="rows" style={{ margin: '0 16px' }}>
@@ -453,8 +419,8 @@ function Permissions({ step }) {
       </div>
       {step === 'permScreenTime' && (
         <SystemAlert
-          title="“FarmacoSicuro” vorrebbe accedere a Tempo di utilizzo"
-          message="Consentire a “FarmacoSicuro” l’accesso a Tempo di utilizzo potrebbe permettergli di vedere i dati sulle tue attività, limitare i contenuti e l’utilizzo di app e siti web."
+          title="“FarmaCure” vorrebbe accedere a Tempo di utilizzo"
+          message="Consentire a “FarmaCure” l’accesso a Tempo di utilizzo potrebbe permettergli di vedere i dati sulle tue attività, limitare i contenuti e l’utilizzo di app e siti web."
           buttons={['Continua', 'Non consentire']}
           tapped="Continua"
           vertical
@@ -462,13 +428,12 @@ function Permissions({ step }) {
       )}
       {step === 'permFilter' && (
         <SystemAlert
-          title="“FarmacoSicuro” vorrebbe filtrare i contenuti di rete"
+          title="“FarmaCure” vorrebbe filtrare i contenuti di rete"
           message="Tutta l’attività di rete su questo iPhone potrebbe essere filtrata o monitorata."
           buttons={['Non consentire', 'Consenti']}
           tapped="Consenti"
         />
       )}
-      {step === 'permBroadcast' && <BroadcastSheet />}
     </div>
   );
 }
@@ -487,7 +452,7 @@ function Scene({ state, data, delay }) {
   return <Safari key={screen} screen={screen} blocked={state.outcome.includes('blocked')} delay={delay} />;
 }
 
-/** The ending: FarmacoSicuro's own screen, with what it did. */
+/** The ending: FarmaCure's own screen, with what it did. */
 function Ending() {
   const threats = [
     { id: 1, date: new Date(), shortTitle: 'Vendita illegale', title: 'Vendita illegale in Italia', seller: 'farmaexpress24.example', detail: '' },
@@ -504,9 +469,47 @@ function Ending() {
   );
 }
 
+/**
+ * The ending: FarmaCure on every device, all three live from the same code. The website on a computer, the web
+ * app on an Android phone, and the iPhone app.
+ */
+const canvas = { width: 960, height: 680 };
+function Everywhere({ box }) {
+  const scale = Math.max(0.3, Math.min(1, (box.width - 32) / canvas.width, (box.height - 32) / canvas.height));
+  return (
+    <div style={{ width: canvas.width * scale, height: canvas.height * scale }}>
+      <div className="everywhere" style={{ width: canvas.width, height: canvas.height, transform: `scale(${scale})` }}>
+        <figure className="laptop">
+          <div className="laptop-screen">
+            <iframe src={site('/?embed')} title="Sito web" tabIndex={-1} style={{ width: 1280, height: 800 }} />
+          </div>
+          <div className="laptop-base" />
+          <figcaption>Sito web · computer</figcaption>
+        </figure>
+        <figure className="android">
+          <div className="android-frame">
+            <iframe src={site('/?app&embed')} title="Web app su Android" tabIndex={-1} style={{ width: 390, height: 844 }} />
+            <span className="android-camera" />
+          </div>
+          <figcaption>Android · web app</figcaption>
+        </figure>
+        <figure className="iphone">
+          <Device scale={0.47} activity={{ status: 'watching' }}>
+            <div className="screen" data-theme="light" style={{ '--dock-height': '108px' }}>
+              <Ending />
+            </div>
+          </Device>
+          <figcaption>iPhone · app</figcaption>
+        </figure>
+      </div>
+    </div>
+  );
+}
+
 function StoryPhone({ container }) {
   const [state, setState] = useState(window.FarmacoScenePending ?? null);
   const [scale, setScale] = useState(0.7);
+  const [box, setBox] = useState({ width: 700, height: 800 });
   const [data, setData] = useState({});
   /** Moving between apps, as on the iPhone: the app closes into its icon, a tap, the next one opens. */
   const [move, setMove] = useState(null);
@@ -520,6 +523,7 @@ function StoryPhone({ container }) {
     window.FarmacoScene = { show: setState };
     const fit = () => {
       const { width, height } = container.getBoundingClientRect();
+      setBox({ width, height });
       setScale(Math.max(0.3, Math.min(1, (height - 40) / deviceSize.height, (width - 48) / deviceSize.width)));
     };
     const observer = new ResizeObserver(fit);
@@ -548,7 +552,10 @@ function StoryPhone({ container }) {
   const screen = state?.screen;
   const kind = kindOf(state);
   const reported = !!screen && !move && state.outcome.includes('reported');
+  // An illegal seller: the frosted alert over the whole screen, until the report to AIFA has gone.
+  const alert = !!screen && !move && state.listed === false && !reported && { ...verdictFor(pageFor(pages[screen])), seller: state.seller };
   const windowClass = !move ? '' : move.stage === 'opening' ? 'opening' : 'waiting';
+  if (state?.everywhere) return <Everywhere box={box} />;
   return (
     <div>
       <Device scale={scale} activity={move ? activityFor(state) && { status: 'watching' } : activityFor(state)}>
@@ -562,6 +569,7 @@ function StoryPhone({ container }) {
           <div className={`app-window ${windowClass}`} style={originOf(kind)}>
             <Scene state={state} data={data} delay={move ? 2300 : 0} />
           </div>
+          {alert && <IllegalAlert key={`alert-${screen}`} verdict={alert} />}
           {reported && (
             <div key={screen} className="glass toast" style={{ zIndex: 70 }}>
               <PaperPlaneTilt size={18} weight="fill" style={{ color: '#5856d6' }} /> Segnalato ad AIFA · {state.seller}

@@ -5,9 +5,9 @@ import { fromDictionary, illnessName } from '../logic/content.js';
 import { regions } from '../logic/geo.js';
 import { suggestions as illnessSuggestions } from '../logic/trials.js';
 import { distances } from './state.js';
-import { HalfShield, Row, Section, Sheet } from './ui.jsx';
+import { Mascot, Row, Section, Sheet } from './ui.jsx';
 
-/** What FarmacoSicuro does, on first launch. */
+/** What FarmaCure does, on first launch. */
 export function WelcomeSheet({ open, onClose }) {
   const rows = [
     [<Pill size={30} />, 'Segue la tua cura', 'Mostra a che punto è un nuovo farmaco nel suo percorso verso di te, dagli studi al tuo medico.'],
@@ -19,10 +19,8 @@ export function WelcomeSheet({ open, onClose }) {
     <Sheet open={open} onClose={onClose} leading={<span />}>
       <div style={{ padding: '8px 32px 120px', display: 'flex', flexDirection: 'column', gap: 32 }}>
         <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
-          <span className="tint">
-            <HalfShield size={64} />
-          </span>
-          <div className="large-title">FarmacoSicuro</div>
+          <Mascot size={84} />
+          <div className="large-title">FarmaCure</div>
           <div className="title3 secondary">Segue il farmaco che aspetti e ti avvisa prima che compri da un venditore illegale.</div>
         </div>
         {rows.map(([icon, title, detail]) => (
@@ -102,7 +100,7 @@ export function ProfileSheet({ open, onClose, profile, onSave, content }) {
     warning === 'emergency'
       ? 'Se è un\'emergenza, chiama subito il 112.'
       : warning === 'notAnIllness'
-        ? 'FarmacoSicuro non riconosce una malattia dai sintomi: è compito del tuo medico. Se il medico ti ha detto il nome, scrivilo qui.'
+        ? 'FarmaCure non riconosce una malattia dai sintomi: è compito del tuo medico. Se il medico ti ha detto il nome, scrivilo qui.'
         : 'Scrivila come la chiama il tuo medico. Ai registri pubblici degli studi va solo il suo nome inglese, mai niente su di te.';
 
   return (

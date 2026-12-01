@@ -1,6 +1,6 @@
 import { AppWindow, Bank, CheckCircle, DeviceMobile, Globe, Hourglass, MagnifyingGlass, PaperPlaneTilt, SealCheck, ShieldCheck, Warning, WarningCircle, XCircle } from '@phosphor-icons/react';
 import { useRef, useState } from 'react';
-import { BlockedPage, SafariBar, WarningBanner, pageFor, verdictFor } from './Browser.jsx';
+import { BlockedPage, IllegalAlert, SafariBar, pageFor, verdictFor } from './Browser.jsx';
 import { careAdvice, site } from '../logic/content.js';
 import { Row, Section, Sheet } from './ui.jsx';
 
@@ -84,14 +84,14 @@ const articles = [
     ],
   },
   {
-    title: 'Come FarmacoSicuro legge lo schermo',
+    title: 'Come FarmaCure legge lo schermo',
     summary: "Cosa guarda, quando, e perché niente lascia il tuo iPhone.",
     icon: <DeviceMobile size={72} weight="bold" />,
     colors: ['#00c0e8', '#0088ff'],
     sections: [
-      ['', "Con la protezione attiva, FarmacoSicuro guarda lo schermo come lo guardi tu, così riconosce un'offerta di farmaci in ogni app: un browser, un social, una chat."],
-      ['Cosa guarda', "Circa ogni secondo e mezzo FarmacoSicuro legge le parole sullo schermo. Non tiene l'immagine: ognuna sparisce appena letta."],
-      ['Come disattivarla', "Tocca Disattiva la protezione, oppure l'indicatore rosso in alto e interrompi la trasmissione. FarmacoSicuro smette subito di leggere."],
+      ['', "Con la protezione attiva, FarmaCure guarda lo schermo come lo guardi tu, così riconosce un'offerta di farmaci in ogni app: un browser, un social, una chat."],
+      ['Cosa guarda', "Circa ogni secondo e mezzo FarmaCure legge le parole sullo schermo. Non tiene l'immagine: ognuna sparisce appena letta."],
+      ['Come disattivarla', "Tocca Disattiva la protezione, oppure l'indicatore rosso in alto e interrompi la trasmissione. FarmaCure smette subito di leggere."],
     ],
   },
   {
@@ -100,8 +100,8 @@ const articles = [
     icon: <Bank size={72} weight="bold" />,
     colors: ['#ffcc00', '#ff8d28'],
     sections: [
-      ['', "FarmacoSicuro non tira a indovinare. Ogni verdetto viene dagli elenchi pubblicati dalle autorità italiane, e l'app li porta con sé, così i controlli funzionano anche senza connessione."],
-      ["I farmaci dall'AIFA", "L'AIFA, l'Agenzia Italiana del Farmaco, pubblica ogni confezione autorizzata e se serve la ricetta. FarmacoSicuro contiene 10.513 farmaci e 3.184 principi attivi."],
+      ['', "FarmaCure non tira a indovinare. Ogni verdetto viene dagli elenchi pubblicati dalle autorità italiane, e l'app li porta con sé, così i controlli funzionano anche senza connessione."],
+      ["I farmaci dall'AIFA", "L'AIFA, l'Agenzia Italiana del Farmaco, pubblica ogni confezione autorizzata e se serve la ricetta. FarmaCure contiene 10.513 farmaci e 3.184 principi attivi."],
       ['I venditori dal Ministero della Salute', "Il Ministero della Salute tiene l'elenco delle farmacie e degli esercizi autorizzati a vendere farmaci online."],
     ],
   },
@@ -113,7 +113,7 @@ const articles = [
     sections: [
       ['Serve la ricetta?', 'Se una pagina vende un farmaco che richiede la ricetta, il verdetto è Vendita illegale in Italia, su qualsiasi sito.'],
       ["Il venditore è nell'elenco?", "Se il sito, la pagina o l'account è nell'elenco del Ministero della Salute, il verdetto è Venditore autorizzato. Altrimenti è un Venditore illegale."],
-      ["L'ultima parola è di una persona", 'FarmacoSicuro ti dice cosa dicono gli elenchi ufficiali, e non dà mai consigli medici. Se hai dubbi, chiedi al farmacista o al medico. In emergenza chiama il 112.'],
+      ["L'ultima parola è di una persona", 'FarmaCure ti dice cosa dicono gli elenchi ufficiali, e non dà mai consigli medici. Se hai dubbi, chiedi al farmacista o al medico. In emergenza chiama il 112.'],
     ],
   },
 ];
@@ -252,7 +252,7 @@ function SummaryChip({ icon, title, value, onClick }) {
   );
 }
 
-/** Browse Safely: Lorenzo's browser with FarmacoSicuro built in, on the made-up sites. */
+/** Browse Safely: Lorenzo's browser with FarmaCure built in, on the made-up sites. */
 function Browser({ protection, onClose }) {
   const frame = useRef(null);
   const [page, setPage] = useState(pageFor('/demo/index.html'));
@@ -270,7 +270,7 @@ function Browser({ protection, onClose }) {
         <iframe ref={frame} className="demo-frame" src={site('/demo/index.html')} title="Naviga sicuro" onLoad={loaded} />
         {page.blocked && <BlockedPage address={page.address} />}
       </div>
-      {warning && !page.blocked && <WarningBanner verdict={warning} onClose={() => setWarning(null)} />}
+      {warning && !page.blocked && <IllegalAlert verdict={warning} onClose={() => setWarning(null)} reported />}
       <SafariBar
         address={page.address}
         onClose={onClose}

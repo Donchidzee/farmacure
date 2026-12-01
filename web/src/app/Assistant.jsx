@@ -1,6 +1,6 @@
 import {
   ArrowUp, ClipboardText, FirstAidKit, Hourglass, MagnifyingGlass, MapPin, MapTrifold, NavigationArrow,
-  NotePencil, Phone, Plus, ShieldCheck, ShoppingCart, TestTube, UserPlus, ChatCircleText,
+  Microphone, NotePencil, Phone, ShieldCheck, ShoppingCart, TestTube, UserPlus, ChatCircleText,
 } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { mapURL, walkMinutes } from '../logic/assistant.js';
@@ -28,7 +28,6 @@ const positions = [
 
 export function AssistantView({ assistant, profile, facts, stage, onContact, isSelected, showMap, showProtection }) {
   const [draft, setDraft] = useState('');
-  const studyQuestion = profile.illness ? `C'è una cura per ${profile.illness}?${profile.region ? ` Vivo in ${profile.region}.` : ''}` : null;
   const send = () => {
     assistant.ask(draft);
     setDraft('');
@@ -61,12 +60,6 @@ export function AssistantView({ assistant, profile, facts, stage, onContact, isS
         setDraft={setDraft}
         canSend={!assistant.thinking && draft.trim().length > 0}
         send={send}
-        options={[
-          studyQuestion && { title: `Trova studi per ${profile.illness}`, icon: <MagnifyingGlass size={18} />, action: () => assistant.ask(studyQuestion) },
-          { title: 'Farmacie vicino a me', icon: <NavigationArrow size={18} />, action: () => assistant.answerWithLocation(null), disabled: assistant.thinking },
-          'divider',
-          { title: 'Nuova conversazione', icon: <NotePencil size={18} />, action: assistant.startOver, disabled: assistant.messages.length === 0 },
-        ].filter(Boolean)}
       />
     </div>
   );
@@ -229,64 +222,41 @@ function Answer({ message, onLocation, showMap, showProtection }) {
   );
 }
 
-/** Where the person writes: the question on top, then more options, where answers come from, and Send. */
-function Composer({ draft, setDraft, canSend, send, options }) {
-  const [isMenuShown, setMenuShown] = useState(false);
-  const field = useRef(null);
-  useEffect(() => {
-    if (!field.current) return;
-    field.current.style.height = 'auto';
-    field.current.style.height = `${field.current.scrollHeight}px`;
-  }, [draft]);
+/** Where the person writes: one glass capsule, like a search field. The mic dictates in Italian; Send once there's text. */
+function Composer({ draft, setDraft, canSend, send }) {
+  const [isListening, setListening] = useState(false);
+  const Recognition = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
+  const dictate = () => {
+    const recognition = new Recognition();
+    recognition.lang = 'it-IT';
+    recognition.onresult = (event) => setDraft(event.results[0][0].transcript);
+    recognition.onend = () => setListening(false);
+    setListening(true);
+    recognition.start();
+  };
   return (
-    <div className="composer" style={{ position: 'relative' }}>
-      <textarea
-        ref={field}
-        rows={1}
+    <div className="glass composer">
+      <MagnifyingGlass size={22} weight="bold" style={{ flex: 'none' }} />
+      <input
         value={draft}
         placeholder="Chiedi qualcosa…"
+        aria-label="Chiedi qualcosa"
+        enterKeyHint="send"
         onChange={(event) => setDraft(event.target.value)}
         onKeyDown={(event) => {
-          if (event.key === 'Enter' && !event.shiftKey) {
-            event.preventDefault();
-            if (canSend) send();
-          }
+          if (event.key === 'Enter' && canSend) send();
         }}
       />
-      <div className="composer-row">
-        <button aria-label="Altro" onClick={() => setMenuShown((shown) => !shown)} style={{ width: 32, height: 32, display: 'grid', placeItems: 'center' }}>
-          <Plus size={22} />
-        </button>
-        <span style={{ flex: 1 }} />
-        <span className="footnote">
-          <span style={{ fontWeight: 500 }}>AI sul dispositivo</span> <span className="secondary">Fonti ufficiali</span>
-        </span>
+      {draft.trim() ? (
         <button className="send" disabled={!canSend} onClick={send} aria-label="Invia">
           <ArrowUp size={18} weight="bold" />
         </button>
-      </div>
-      {isMenuShown && (
-        <>
-          <div style={{ position: 'fixed', inset: 0, zIndex: 39 }} onClick={() => setMenuShown(false)} />
-          <div className="menu" style={{ bottom: 'calc(100% + 8px)', left: 0 }}>
-            {options.map((option, index) =>
-              option === 'divider' ? (
-                <hr key={index} />
-              ) : (
-                <button
-                  key={option.title}
-                  disabled={option.disabled}
-                  onClick={() => {
-                    setMenuShown(false);
-                    option.action();
-                  }}
-                >
-                  {option.title} {option.icon}
-                </button>
-              ),
-            )}
-          </div>
-        </>
+      ) : (
+        Recognition && (
+          <button className={`mic ${isListening ? 'listening' : ''}`} onClick={dictate} aria-label="Detta">
+            <Microphone size={22} />
+          </button>
+        )
       )}
     </div>
   );

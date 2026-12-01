@@ -55,7 +55,7 @@ struct CareProfileView: View {
                     case .emergency:
                         Text("If it's an emergency, call 112 now.")
                     case .notAnIllness:
-                        Text("FarmacoSicuro can't tell an illness from symptoms: that's your doctor's job. If your doctor told you its name, write it here.")
+                        Text("FarmaCure can't tell an illness from symptoms: that's your doctor's job. If your doctor told you its name, write it here.")
                     case nil:
                         Text("Write it as your doctor names it. Only its English name goes to the public trial registries, never anything about you.")
                     }

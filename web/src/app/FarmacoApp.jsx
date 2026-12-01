@@ -12,7 +12,7 @@ import { TrialsView } from './Trials.jsx';
 import './theme.css';
 
 /**
- * FarmacoSicuro's three tabs over one bottom dock, as in the iPhone app: the assistant above the medicine the person
+ * FarmaCure's three tabs over one bottom dock, as in the iPhone app: the assistant above the medicine the person
  * is waiting for, the clinical trial map, and the protection. The simulator around it sets the theme, the sample's
  * step, the profile, the location, and receives the Dynamic Island's Live Activity.
  */

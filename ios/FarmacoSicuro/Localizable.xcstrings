@@ -93,7 +93,7 @@
     "Ages" : {
 
     },
-    "AIFA asks who's reporting, so it can contact you. FarmacoSicuro keeps these on your iPhone for next time." : {
+    "AIFA asks who's reporting, so it can contact you. FarmaCure keeps these on your iPhone for next time." : {
 
     },
     "AIFA Report" : {
@@ -150,12 +150,12 @@
     "Coming Up" : {
 
     },
-    "Compilata con FarmacoSicuro il %@. Da inviare a %@." : {
+    "Compilata con FarmaCure il %@. Da inviare a %@." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Compilata con FarmacoSicuro il %1$@. Da inviare a %2$@."
+            "value" : "Compilata con FarmaCure il %1$@. Da inviare a %2$@."
           }
         }
       }
@@ -199,22 +199,22 @@
     "Farmacia" : {
 
     },
-    "FarmacoSicuro" : {
+    "FarmaCure" : {
 
     },
-    "FarmacoSicuro can't tell an illness from symptoms: that's your doctor's job. If your doctor told you its name, write it here." : {
+    "FarmaCure can't tell an illness from symptoms: that's your doctor's job. If your doctor told you its name, write it here." : {
 
     },
-    "FarmacoSicuro filled in AIFA's official form for this threat. Check it, add your details, and send it." : {
+    "FarmaCure filled in AIFA's official form for this threat. Check it, add your details, and send it." : {
 
     },
-    "FarmacoSicuro fills in AIFA's official form and sends it for you, so AIFA learns of every illegal site." : {
+    "FarmaCure fills in AIFA's official form and sends it for you, so AIFA learns of every illegal site." : {
 
     },
-    "FarmacoSicuro fills in AIFA's official form for you." : {
+    "FarmaCure fills in AIFA's official form for you." : {
 
     },
-    "FarmacoSicuro won't flag %@ again." : {
+    "FarmaCure won't flag %@ again." : {
 
     },
     "Find Studies for %@" : {
@@ -365,7 +365,7 @@
     "Opens the map." : {
 
     },
-    "Opens the system panel to share your screen with FarmacoSicuro." : {
+    "Opens the system panel to share your screen with FarmaCure." : {
 
     },
     "Payment Method" : {
@@ -482,7 +482,7 @@
     "Sites" : {
 
     },
-    "Sites and ads that FarmacoSicuro flags appear here." : {
+    "Sites and ads that FarmaCure flags appear here." : {
 
     },
     "Sites and Threats" : {
@@ -564,7 +564,7 @@
     "Use My Location" : {
 
     },
-    "Use this if FarmacoSicuro flagged a safe site by mistake." : {
+    "Use this if FarmaCure flagged a safe site by mistake." : {
 
     },
     "Usual Wait" : {

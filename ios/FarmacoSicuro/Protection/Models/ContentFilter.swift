@@ -16,7 +16,7 @@ enum ContentFilter {
                 configuration.filterSockets = true
                 manager.providerConfiguration = configuration
             }
-            manager.localizedDescription = "FarmacoSicuro"
+            manager.localizedDescription = "FarmaCure"
             manager.isEnabled = true
             try await manager.saveToPreferences()
             ProtectionStore.isContentFilterOn = manager.isEnabled

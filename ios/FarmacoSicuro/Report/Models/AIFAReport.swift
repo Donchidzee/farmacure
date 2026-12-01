@@ -27,7 +27,7 @@ struct AIFAReport {
             "Non indicata"
         }
         let signs = alert.signs.map(\.reportDescription).joined(separator: ", ")
-        details = [alert.kind.reportSummary, signs.isEmpty ? "" : "Segnali: \(signs).", "Rilevato sullo schermo da FarmacoSicuro."]
+        details = [alert.kind.reportSummary, signs.isEmpty ? "" : "Segnali: \(signs).", "Rilevato sullo schermo da FarmaCure."]
             .filter { !$0.isEmpty }
             .joined(separator: " ")
     }

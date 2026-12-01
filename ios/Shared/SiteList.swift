@@ -2,7 +2,7 @@ import Foundation
 
 /// A list of sites as a plain file in the app group: the content filter reads it, and can't open the store.
 nonisolated struct SiteList: Sendable {
-    /// The sites FarmacoSicuro found illegal, blocked on every visit.
+    /// The sites FarmaCure found illegal, blocked on every visit.
     static let illegal = SiteList(fileName: "illegal-sites.json")
     /// The Ministry of Health's authorised sellers, which the filter never reads or blocks.
     static let authorised = SiteList(fileName: "authorised-sites.json")

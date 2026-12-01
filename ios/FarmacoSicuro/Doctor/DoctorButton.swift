@@ -21,7 +21,7 @@ struct DoctorButton: View {
 }
 
 /// A ready message for the doctor, sent through the app the person picks, and 112 for an emergency.
-/// FarmacoSicuro keeps no doctor's contact: nothing is sent until the person chooses where.
+/// FarmaCure keeps no doctor's contact: nothing is sent until the person chooses where.
 struct ContactDoctorView: View {
     @Environment(\.dismiss) private var dismiss
 

@@ -31,7 +31,7 @@ struct AllThreatsView: View {
                 ContentUnavailableView(
                     "No Threats",
                     systemImage: "checkmark.shield",
-                    description: Text("Sites and ads that FarmacoSicuro flags appear here.")
+                    description: Text("Sites and ads that FarmaCure flags appear here.")
                 )
             } else if days.isEmpty {
                 ContentUnavailableView.search(text: searchText)

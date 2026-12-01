@@ -7,7 +7,7 @@ import { ProtectionView } from '../app/Protection.jsx';
 import { ProfileSheet, WelcomeSheet } from '../app/Sheets.jsx';
 import { useAssistant, useProtection, useTrials } from '../app/state.js';
 import { TrialsView } from '../app/Trials.jsx';
-import { HalfShield } from '../app/ui.jsx';
+import { Mascot } from '../app/ui.jsx';
 import '../app/theme.css';
 import { careAdvice, loadJSON, normalize } from '../logic/content.js';
 import { journeyFacts, stages, stopStatus, stopNamed, stops } from '../logic/journey.js';
@@ -30,7 +30,7 @@ function Panel({ children, height }) {
 }
 
 /**
- * FarmacoSicuro as a website for computers: a top bar, real pages and a footer. The assistant, the trial map and the
+ * FarmaCure as a website for computers: a top bar, real pages and a footer. The assistant, the trial map and the
  * protection are the app's own views, embedded as panels. Phones get the app layout instead (App.jsx).
  */
 export default function SitoDesktop({ sim }) {
@@ -68,7 +68,7 @@ function Sito({ content, sim }) {
     <div className="sito">
       <header className="sito-bar">
         <button className="sito-logo" onClick={() => go('home')}>
-          <HalfShield size={26} /> FarmacoSicuro
+          <Mascot size={30} still /> FarmaCure
         </button>
         <nav aria-label="Sezioni">
           {pages.map((p) => (
@@ -112,7 +112,7 @@ function Sito({ content, sim }) {
 
       <footer className="sito-footer">
         <div>
-          <b>FarmacoSicuro</b> · Beautiful Hack 2026, MAXXI Roma · Licenza non commerciale
+          <b>FarmaCure</b> · Beautiful Hack 2026, MAXXI Roma · Licenza non commerciale
         </div>
         <div>Fonti: EMA, AIFA, dati aperti del Ministero della Salute, ClinicalTrials.gov, CTIS. Nulla di ciò che scrivi lascia il tuo dispositivo, tranne il nome inglese di una malattia inviato ai registri pubblici.</div>
         <div className="sito-care">{careAdvice} <a href="tel:112">Chiama il 112</a></div>
@@ -230,7 +230,7 @@ function Home({ content, facts, stage, profile, go, openDetails, assistant, show
       </section>
 
       <section className="sito-section">
-        <h2>Chiedi a FarmacoSicuro</h2>
+        <h2>Chiedi a FarmaCure</h2>
         <p className="sito-sub">Risposte brevi da fonti ufficiali, sempre con la fonte. Non fa diagnosi e non ti dice mai di prendere o sospendere un farmaco.</p>
         <Panel height="620px">
           <AssistantView assistant={assistant} profile={profile} facts={facts} stage={stage} onContact={onContact} isSelected showMap={showMap} showProtection={() => go('protection')} />

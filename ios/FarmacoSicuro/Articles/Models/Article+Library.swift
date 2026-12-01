@@ -37,20 +37,20 @@ extension Article {
 
     static let screenReading = Article(
         id: "screen-reading",
-        title: "How FarmacoSicuro Reads Your Screen",
+        title: "How FarmaCure Reads Your Screen",
         summary: "What it looks at, when, and why nothing leaves your iPhone.",
         barTitle: "About Screen Reading",
         art: ArticleArt(symbolName: "iphone", colors: [.cyan, .blue]),
         introduction: [
-            .paragraph("When protection is on, FarmacoSicuro looks at your screen the way you do, so it can spot a medicine offer in any app: a browser, Instagram, TikTok or WhatsApp."),
+            .paragraph("When protection is on, FarmaCure looks at your screen the way you do, so it can spot a medicine offer in any app: a browser, Instagram, TikTok or WhatsApp."),
         ],
         sections: [
             ArticleSection(heading: "What It Looks At", blocks: [
-                .paragraph("Your iPhone shares the screen with FarmacoSicuro only after you allow it, and shows a red indicator at the top of the screen while it does."),
-                .paragraph("About every second and a half, FarmacoSicuro reads the words on screen. It doesn't keep the picture: each one is gone as soon as it's read."),
+                .paragraph("Your iPhone shares the screen with FarmaCure only after you allow it, and shows a red indicator at the top of the screen while it does."),
+                .paragraph("About every second and a half, FarmaCure reads the words on screen. It doesn't keep the picture: each one is gone as soon as it's read."),
             ]),
             ArticleSection(heading: "Everything Stays on Your iPhone", blocks: [
-                .paragraph("Your iPhone reads the words itself, with Apple's text recognition, and checks them itself too. FarmacoSicuro never:"),
+                .paragraph("Your iPhone reads the words itself, with Apple's text recognition, and checks them itself too. FarmaCure never:"),
                 .list([
                     "Sends what's on your screen to a server.",
                     "Keeps a picture of your screen.",
@@ -59,7 +59,7 @@ extension Article {
                 .paragraph("Only the warnings are saved, on your iPhone, so you can look at them later."),
             ]),
             ArticleSection(heading: "Turning It Off", blocks: [
-                .paragraph("Tap Turn Off Protection, or tap the red indicator at the top of the screen and stop sharing. FarmacoSicuro stops reading right away."),
+                .paragraph("Tap Turn Off Protection, or tap the red indicator at the top of the screen and stop sharing. FarmaCure stops reading right away."),
             ]),
         ]
     )
@@ -71,11 +71,11 @@ extension Article {
         barTitle: "About the Official Lists",
         art: ArticleArt(symbolName: "building.columns", colors: [.yellow, .orange]),
         introduction: [
-            .paragraph("FarmacoSicuro doesn't guess. Every verdict comes from lists published by Italian authorities, and the app carries them with it, so checks work even without a connection."),
+            .paragraph("FarmaCure doesn't guess. Every verdict comes from lists published by Italian authorities, and the app carries them with it, so checks work even without a connection."),
         ],
         sections: [
             ArticleSection(heading: "Medicines From AIFA", blocks: [
-                .paragraph("AIFA, the Italian Medicines Agency, publishes every authorized medicine pack and whether it needs a prescription. FarmacoSicuro carries from that list:"),
+                .paragraph("AIFA, the Italian Medicines Agency, publishes every authorized medicine pack and whether it needs a prescription. FarmaCure carries from that list:"),
                 .list([
                     "\(OfficialLists.bundled.brands.count.formatted()) medicines.",
                     "\(OfficialLists.bundled.ingredients.count.formatted()) active ingredients.",
@@ -87,7 +87,7 @@ extension Article {
                 .resource(title: "Ministry of Health", link: .ministry),
             ]),
             ArticleSection(heading: "Names You'll See", blocks: [
-                .paragraph("FarmacoSicuro names a medicine by its active ingredient, the substance that makes it work, never by its brand."),
+                .paragraph("FarmaCure names a medicine by its active ingredient, the substance that makes it work, never by its brand."),
             ]),
             ArticleSection(heading: "How Up to Date It Is", blocks: [
                 .paragraph("The lists in this version were downloaded on November 30, 2026, and are updated with each new version of the app."),
@@ -112,7 +112,7 @@ extension Article {
                 .paragraph("If the site, page or account is on the Ministry of Health's list, the verdict is Authorized Seller. If it sells medicine but isn't on the list, or doesn't say who sells, the verdict is Illegal Seller: only sellers on the list can sell medicine online in Italy."),
             ]),
             ArticleSection(heading: "Is the Address a Copy?", blocks: [
-                .paragraph("Fake shops often copy a real pharmacy's address with a small change. FarmacoSicuro spots:"),
+                .paragraph("Fake shops often copy a real pharmacy's address with a small change. FarmaCure spots:"),
                 .list([
                     "An extra word added to a real address.",
                     "A different ending, like .com instead of .it.",
@@ -121,10 +121,10 @@ extension Article {
                 ]),
             ]),
             ArticleSection(heading: "Words That Need Context", blocks: [
-                .paragraph("Some brand names are also everyday words. FarmacoSicuro counts them only next to a dose, a form like tablets, or a medical word, so a song or a sports team doesn't raise a warning."),
+                .paragraph("Some brand names are also everyday words. FarmaCure counts them only next to a dose, a form like tablets, or a medical word, so a song or a sports team doesn't raise a warning."),
             ]),
             ArticleSection(heading: "A Person Has the Last Word", blocks: [
-                .paragraph("FarmacoSicuro tells you what the official lists say, and it never gives medical advice. If you're not sure, ask your pharmacist or doctor. In an emergency, call 112."),
+                .paragraph("FarmaCure tells you what the official lists say, and it never gives medical advice. If you're not sure, ask your pharmacist or doctor. In an emergency, call 112."),
             ]),
         ]
     )

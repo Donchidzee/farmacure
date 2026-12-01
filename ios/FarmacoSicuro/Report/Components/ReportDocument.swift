@@ -39,7 +39,7 @@ struct ReportDocument: View {
                 }
             }
 
-            Text("Compilata con FarmacoSicuro il \(Date.now.formatted(.dateTime.day().month(.wide).year().locale(Self.italian))). Da inviare a \(AIFAReport.recipient).")
+            Text("Compilata con FarmaCure il \(Date.now.formatted(.dateTime.day().month(.wide).year().locale(Self.italian))). Da inviare a \(AIFAReport.recipient).")
                 .font(.system(size: 8))
                 .foregroundStyle(.gray)
         }

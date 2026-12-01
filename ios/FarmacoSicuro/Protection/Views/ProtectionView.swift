@@ -26,7 +26,7 @@ struct ProtectionView: View {
                             )
                             PrimaryButton(
                                 title: protection.isActive ? "Turn Off Protection" : "Turn On Protection",
-                                hint: "Opens the system panel to share your screen with FarmacoSicuro.",
+                                hint: "Opens the system panel to share your screen with FarmaCure.",
                                 action: toggle
                             )
                         }

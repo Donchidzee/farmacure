@@ -1,11 +1,11 @@
-# FarmacoSicuro
+# FarmaCure
 Follows the medicine you're waiting for, finds clinical trials for your illness, and warns you before you buy medicine from an illegal seller, in any app on your iPhone.
 
 <br>
 
 ## The Idea
 - **Problem**: in Italy the health service usually starts paying for a new medicine about 393 days after Europe approves it. Meanwhile, 69% of Italians have bought medicine online, but only 43% of illegal ads are recognized as illegal
-- **Solution**: FarmacoSicuro shows where the medicine you're waiting for is, where your illness is studied, and answers your questions from official sources. Meanwhile it reads your screen on your iPhone, checks every shop and ad against Italy's official lists, warns you before you buy, and blocks illegal sites in any browser
+- **Solution**: FarmaCure shows where the medicine you're waiting for is, where your illness is studied, and answers your questions from official sources. Meanwhile it reads your screen on your iPhone, checks every shop and ad against Italy's official lists, warns you before you buy, and blocks illegal sites in any browser
 
 <br>
 
@@ -22,7 +22,7 @@ The treatment, the assistant and the trial map come from Claudia's Tappa. The me
 
 ## The Challenge
 Beautiful Hack 2026, December 1: **Farmaci Online Sicuri – il clic giusto**.
-| The challenge asks | FarmacoSicuro |
+| The challenge asks | FarmaCure |
 |--------------------|---------------|
 | **«far riconoscere in modo semplice se una farmacia online è autorizzata»** | Checks every shop on screen against the list of authorized sellers |
 | **«aiutare a valutare offerte, annunci e messaggi sui social prima di comprare»** | Reads ads in any app, including Instagram, TikTok, and WhatsApp, and says why one is illegal |
@@ -101,7 +101,7 @@ Built with Claudia's Tappa tools, in `FarmacoSicuro/Content/Data/`. No medicine,
 <br>
 
 ## The Challenge Rules
-| Rule | How FarmacoSicuro follows it |
+| Rule | How FarmaCure follows it |
 |------|------------------------------|
 | **Non commerciali** | No business model, ads, sales, or marketing data |
 | **Senza marchi** | Names the active ingredient, never a brand |

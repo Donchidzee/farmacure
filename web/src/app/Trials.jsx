@@ -1,19 +1,40 @@
-import { CaretLeft, CaretRight, CaretUpDown, MagnifyingGlass, PaperPlaneTilt, Stethoscope } from '@phosphor-icons/react';
+import { CaretLeft, CaretRight, CaretUpDown, FirstAid, Flask, MagnifyingGlass, PaperPlaneTilt, Stethoscope } from '@phosphor-icons/react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useEffect, useRef, useState } from 'react';
-import { capitalized, careAdvice, list } from '../logic/content.js';
+import { capitalized, careAdvice, list, loadJSON } from '../logic/content.js';
 import { suggestions as illnessSuggestions, whereStudied } from '../logic/trials.js';
 import { regionNamed } from '../logic/geo.js';
 import { DoctorButton, trialsMessage } from './Doctor.jsx';
 import { distanceNamed } from './state.js';
 import { Row, Section, Sheet, Toggle } from './ui.jsx';
 
-/** A muted map like Apple Maps': OpenFreeMap's light style with blue water. Italy first. */
-function TrialMap({ places, onSelect }) {
+const pharmacyGreen = '#28a745';
+const pharmacyLayers = ['farmacie-gruppi', 'farmacie-numeri', 'farmacie-punti'];
+
+/** The Ministry of Health's pharmacies as map points: address and town only, never a name, a chain or an owner. */
+function pharmacyPoints(file) {
+  const features = file.farmacie
+    .filter(([, , latitude, longitude]) => latitude && longitude)
+    .map(([address, town, latitude, longitude]) => ({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [longitude, latitude] },
+      properties: { address, town: file.comuni[town] ?? '' },
+    }));
+  return { type: 'FeatureCollection', features };
+}
+
+/**
+ * A muted map like Apple Maps': OpenFreeMap's light style with blue water. Italy first. Two maps on it: where the
+ * illness is studied, or the authorised pharmacies, grouped until you zoom in.
+ */
+function TrialMap({ places, onSelect, kind, pharmacies, onPharmacy, onVisible }) {
   const container = useRef(null);
   const map = useRef(null);
   const markers = useRef([]);
+  const [isReady, setReady] = useState(false);
+  const callbacks = useRef({});
+  callbacks.current = { onPharmacy, onVisible, pharmacies, kind };
 
   useEffect(() => {
     const instance = new maplibregl.Map({
@@ -36,6 +57,14 @@ function TrialMap({ places, onSelect }) {
           instance.setLayoutProperty(layer.id, 'text-field', ['coalesce', ['get', 'name:it'], ['get', 'name']]);
         }
       }
+      setReady(true);
+    });
+    // How many pharmacies the map shows now, as it moves.
+    instance.on('moveend', () => {
+      const { pharmacies: points, kind: shown, onVisible: report } = callbacks.current;
+      if (shown !== 'pharmacies' || !points) return;
+      const bounds = instance.getBounds();
+      report?.(points.features.filter((feature) => bounds.contains(feature.geometry.coordinates)).length);
     });
     const resize = new ResizeObserver(() => instance.resize());
     resize.observe(container.current);
@@ -48,7 +77,7 @@ function TrialMap({ places, onSelect }) {
 
   useEffect(() => {
     markers.current.forEach((marker) => marker.remove());
-    markers.current = places.map((place) => {
+    markers.current = (kind === 'trials' ? places : []).map((place) => {
       const size = Math.min(40, 16 + place.studies.length * 2) + (place.isWholeCountry ? 8 : 0);
       const element = document.createElement('div');
       element.className = 'dot';
@@ -58,19 +87,73 @@ function TrialMap({ places, onSelect }) {
       element.addEventListener('click', () => onSelect(place));
       return new maplibregl.Marker({ element }).setLngLat([place.longitude, place.latitude]).addTo(map.current);
     });
-  }, [places, onSelect]);
+  }, [places, onSelect, kind]);
+
+  useEffect(() => {
+    const instance = map.current;
+    if (!isReady || !pharmacies) return;
+    if (!instance.getSource('farmacie')) {
+      instance.addSource('farmacie', { type: 'geojson', data: pharmacies, cluster: true, clusterRadius: 46, clusterMaxZoom: 14 });
+      const font = instance.getStyle().layers.map((layer) => layer.layout?.['text-font']).find((fonts) => Array.isArray(fonts) && !fonts.join().includes('Italic')) ?? ['Noto Sans Regular'];
+      instance.addLayer({
+        id: 'farmacie-gruppi',
+        type: 'circle',
+        source: 'farmacie',
+        filter: ['has', 'point_count'],
+        paint: { 'circle-color': pharmacyGreen, 'circle-radius': ['step', ['get', 'point_count'], 13, 20, 16, 200, 20, 1000, 25], 'circle-stroke-width': 2, 'circle-stroke-color': '#ffffff' },
+      });
+      instance.addLayer({
+        id: 'farmacie-numeri',
+        type: 'symbol',
+        source: 'farmacie',
+        filter: ['has', 'point_count'],
+        layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': font, 'text-size': 12, 'text-allow-overlap': true },
+        paint: { 'text-color': '#ffffff' },
+      });
+      instance.addLayer({
+        id: 'farmacie-punti',
+        type: 'circle',
+        source: 'farmacie',
+        filter: ['!', ['has', 'point_count']],
+        paint: { 'circle-color': pharmacyGreen, 'circle-radius': 7, 'circle-stroke-width': 2, 'circle-stroke-color': '#ffffff' },
+      });
+      instance.on('click', 'farmacie-gruppi', async (event) => {
+        const feature = event.features[0];
+        const zoom = await instance.getSource('farmacie').getClusterExpansionZoom(feature.properties.cluster_id);
+        instance.easeTo({ center: feature.geometry.coordinates, zoom });
+      });
+      instance.on('click', 'farmacie-punti', (event) => callbacks.current.onPharmacy?.(event.features[0].properties));
+      for (const id of ['farmacie-gruppi', 'farmacie-punti']) {
+        instance.on('mouseenter', id, () => (instance.getCanvas().style.cursor = 'pointer'));
+        instance.on('mouseleave', id, () => (instance.getCanvas().style.cursor = ''));
+      }
+    }
+    for (const id of pharmacyLayers) instance.setLayoutProperty(id, 'visibility', kind === 'pharmacies' ? 'visible' : 'none');
+    if (kind === 'pharmacies') instance.fire('moveend');
+  }, [isReady, pharmacies, kind]);
 
   return <div className="map" ref={container} />;
 }
 
-export function TrialsView({ trials, profile, isSelected, content, onContact }) {
+export function TrialsView({ trials, profile, isSelected, content, onContact, initialKind = 'trials' }) {
   const [selected, setSelected] = useState(null);
   const [isSearchShown, setSearchShown] = useState(false);
   const [isListShown, setListShown] = useState(false);
+  const [kind, setKind] = useState(initialKind);
+  const [pharmacies, setPharmacies] = useState(null);
+  const [visible, setVisible] = useState(null);
+  const [pharmacy, setPharmacy] = useState(null);
 
   useEffect(() => {
     if (isSelected && !trials.result && !trials.searching && profile.illness) trials.search(profile.illness, profile.english);
   }, [isSelected]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (kind === 'pharmacies' && !pharmacies) loadJSON('farmacie').then((file) => setPharmacies(pharmacyPoints(file)));
+  }, [kind, pharmacies]);
+  useEffect(() => {
+    if (initialKind) setKind(initialKind);
+  }, [initialKind]);
 
   const illness = trials.illness ?? profile.illness;
   const total = (value, label) => (
@@ -82,13 +165,35 @@ export function TrialsView({ trials, profile, isSelected, content, onContact }) 
 
   return (
     <>
-      <TrialMap places={trials.result?.places ?? []} onSelect={setSelected} />
+      <TrialMap places={trials.result?.places ?? []} onSelect={setSelected} kind={kind} pharmacies={pharmacies} onPharmacy={setPharmacy} onVisible={setVisible} />
       <div className="map-header">
-        <button className="glass illness-pill" onClick={() => setSearchShown(true)}>
-          {!illness && <MagnifyingGlass size={20} weight="bold" />}
-          {illness ? capitalized(illness) : 'Cerca una malattia'}
-          <CaretUpDown size={18} weight="bold" />
-        </button>
+        <div className="glass map-kinds" role="tablist" aria-label="Mappa">
+          {[
+            ['trials', 'Studi clinici', <Flask key="icon" size={18} weight="fill" />],
+            ['pharmacies', 'Farmacie autorizzate', <FirstAid key="icon" size={18} weight="fill" />],
+          ].map(([id, title, icon]) => (
+            <button key={id} role="tab" aria-selected={kind === id} onClick={() => setKind(id)}>
+              {icon} {title}
+            </button>
+          ))}
+        </div>
+        {kind === 'pharmacies' ? (
+          <div className="glass totals">
+            {total(pharmacies?.features.length, 'In Italia')}
+            {total(pharmacies ? visible : null, 'Nella mappa')}
+            <div className="footnote secondary" style={{ flex: 1.3, paddingRight: 12 }}>
+              Elenco ufficiale del Ministero della Salute
+            </div>
+          </div>
+        ) : (
+        <>
+        {/* Only to pick an illness when there's none yet: the map shows the profile's. */}
+        {!illness && (
+          <button className="glass illness-pill" onClick={() => setSearchShown(true)}>
+            <MagnifyingGlass size={20} weight="bold" /> Cerca una malattia
+            <CaretUpDown size={18} weight="bold" />
+          </button>
+        )}
         <div className="glass totals">
           {trials.searching ? (
             <div className="subheadline" style={{ flex: 1, fontWeight: 500 }}>
@@ -109,13 +214,33 @@ export function TrialsView({ trials, profile, isSelected, content, onContact }) 
             <CaretRight size={20} weight="bold" />
           </button>
         </div>
+        </>
+        )}
       </div>
 
-      <DoctorButton
-        message={trialsMessage(trials.illness ?? profile.illness, trials.result)}
-        onContact={onContact}
-        style={{ right: 16, bottom: 'calc(var(--dock-height) + 12px)' }}
-      />
+      {kind === 'trials' && (
+        <DoctorButton
+          message={trialsMessage(trials.illness ?? profile.illness, trials.result)}
+          onContact={onContact}
+          style={{ right: 16, bottom: 'calc(var(--dock-height) + 12px)' }}
+        />
+      )}
+
+      <Sheet open={!!pharmacy} onClose={() => setPharmacy(null)} title="Farmacia autorizzata" size="medium">
+        {pharmacy && (
+          <div className="list">
+            <Section footer={`Dall'elenco delle farmacie del Ministero della Salute, dati aperti. La mappa mostra le farmacie, non dove trovare un farmaco. ${careAdvice}`}>
+              <Row>
+                <FirstAid size={24} weight="fill" style={{ color: pharmacyGreen, flex: 'none' }} />
+                <div>
+                  <div className="headline">{pharmacy.address}</div>
+                  <div className="subheadline secondary">{pharmacy.town}</div>
+                </div>
+              </Row>
+            </Section>
+          </div>
+        )}
+      </Sheet>
 
       <SearchSheet open={isSearchShown} onClose={() => setSearchShown(false)} trials={trials} profile={profile} content={content} />
       <PlacesSheet open={isListShown} onClose={() => setListShown(false)} trials={trials} profile={profile} content={content} />

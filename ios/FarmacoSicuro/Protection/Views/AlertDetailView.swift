@@ -54,7 +54,7 @@ struct AlertDetailView: View {
             } header: {
                 Text("AIFA Report")
             } footer: {
-                Text("FarmacoSicuro fills in AIFA's official form and sends it for you, so AIFA learns of every illegal site.")
+                Text("FarmaCure fills in AIFA's official form and sends it for you, so AIFA learns of every illegal site.")
             }
 
             Section {
@@ -62,7 +62,7 @@ struct AlertDetailView: View {
                     alertToMarkSafe = alert
                 }
             } footer: {
-                Text("Use this if FarmacoSicuro flagged a safe site by mistake.")
+                Text("Use this if FarmaCure flagged a safe site by mistake.")
             }
         }
         .listStyle(.insetGrouped)

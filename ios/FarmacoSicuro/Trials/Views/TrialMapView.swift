@@ -14,7 +14,7 @@ struct TrialMapView: View {
     @State private var isSearchShown = false
     @State private var isListShown = false
 
-    /// Italy first: the people using FarmacoSicuro live here. Pinch out for Europe and the world.
+    /// Italy first: the people using FarmaCure live here. Pinch out for Europe and the world.
     private static let italy = MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 42.0, longitude: 12.6),
         span: MKCoordinateSpan(latitudeDelta: 11, longitudeDelta: 11)

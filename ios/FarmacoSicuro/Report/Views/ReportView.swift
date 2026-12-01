@@ -1,7 +1,7 @@
 import QuickLook
 import SwiftUI
 
-/// AIFA's official form for one threat: FarmacoSicuro fills it in, the person checks it and sends it.
+/// AIFA's official form for one threat: FarmaCure fills it in, the person checks it and sends it.
 struct ReportView: View {
     @Environment(\.dismiss) private var dismiss
 
@@ -26,7 +26,7 @@ struct ReportView: View {
         NavigationStack {
             Form {
                 Section {
-                    Text("FarmacoSicuro filled in AIFA's official form for this threat. Check it, add your details, and send it.")
+                    Text("FarmaCure filled in AIFA's official form for this threat. Check it, add your details, and send it.")
                         .foregroundStyle(.secondary)
                 }
 
@@ -67,7 +67,7 @@ struct ReportView: View {
                 } header: {
                     Text("Your Details")
                 } footer: {
-                    Text("AIFA asks who's reporting, so it can contact you. FarmacoSicuro keeps these on your iPhone for next time.")
+                    Text("AIFA asks who's reporting, so it can contact you. FarmaCure keeps these on your iPhone for next time.")
                 }
 
                 Section {

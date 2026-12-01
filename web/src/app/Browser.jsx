@@ -52,26 +52,32 @@ export function SafariBar({ address, onClose, onBack, onReload }) {
   );
 }
 
-/** The warning on the page: calm, but clear about who sells, what's wrong, and what to do. */
-export function WarningBanner({ verdict, onClose }) {
+/**
+ * The warning, over the whole screen in frosted glass: the page shows through, blurred, so it's clear where it came
+ * from. Calm, but clear about who sells, what's wrong, and what to do.
+ */
+export function IllegalAlert({ verdict, onClose, reported }) {
+  const Button = onClose ? 'button' : 'span';
   return (
-    <div className="glass warning-banner" role="alert">
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <Warning size={20} weight="fill" style={{ color: 'var(--red)' }} />
-        <span className="headline" style={{ color: 'var(--red)', flex: 1 }}>
-          {verdict.title}
+    <div className="illegal-alert" role="alertdialog" aria-modal="true" aria-label={verdict.title}>
+      <div className="illegal-alert-body">
+        <span className="illegal-alert-icon">
+          <Warning size={46} weight="fill" />
         </span>
-        {onClose && (
-          <button onClick={onClose} aria-label="Chiudi" className="secondary">
-            <X size={18} weight="bold" />
-          </button>
+        <div className="title1">{verdict.title}</div>
+        {verdict.seller && <div className="headline secondary">{verdict.seller}</div>}
+        <div className="body">{verdict.explanation}</div>
+        {reported && (
+          <div className="glass illegal-alert-sent">
+            <PaperPlaneTilt size={16} weight="fill" /> Segnalato all'AIFA per te
+          </div>
         )}
       </div>
-      {verdict.seller && <div className="subheadline bold">{verdict.seller}</div>}
-      <div className="subheadline">{verdict.explanation}</div>
-      <div className="footnote secondary">{careAdvice}</div>
-      <div className="footnote bold secondary" style={{ display: 'flex', gap: 6, alignItems: 'center', marginTop: 4 }}>
-        <PaperPlaneTilt size={14} weight="fill" /> Segnalato all'AIFA per te
+      <div className="illegal-alert-actions">
+        <Button className="prominent full red" onClick={onClose}>
+          Torna indietro
+        </Button>
+        <div className="footnote secondary">{careAdvice}</div>
       </div>
     </div>
   );

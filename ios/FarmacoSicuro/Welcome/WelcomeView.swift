@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// What FarmacoSicuro does, on first launch and from Protezione.
+/// What FarmaCure does, on first launch and from Protezione.
 struct WelcomeView: View {
     @Environment(\.dismiss) private var dismiss
 
@@ -28,7 +28,7 @@ struct WelcomeView: View {
                     .font(.system(size: symbolSize))
                     .foregroundStyle(.tint)
                     .accessibilityHidden(true)
-                Text("FarmacoSicuro")
+                Text("FarmaCure")
                     .font(.largeTitle.bold())
                 Text("Follows the medicine you're waiting for, and warns you before you buy from an illegal seller.")
                     .font(.title3)
